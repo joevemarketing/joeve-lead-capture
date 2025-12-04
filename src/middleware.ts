@@ -60,13 +60,15 @@ export async function middleware(request: NextRequest) {
   if (request.nextUrl.pathname.startsWith('/admin')) {
     // Allow access to login page
     if (request.nextUrl.pathname === '/admin/login') {
+      // If user is already logged in, redirect to leads
       if (user) {
         return NextResponse.redirect(new URL('/admin/leads', request.url))
       }
+      // Otherwise, allow access to login page
       return response
     }
 
-    // Redirect unauthenticated users to login
+    // For all other admin routes, check auth
     if (!user) {
       return NextResponse.redirect(new URL('/admin/login', request.url))
     }
